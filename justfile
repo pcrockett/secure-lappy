@@ -28,3 +28,14 @@ apply:
 # Run pre-commit on all files
 lint:
     pre-commit run --all --show-diff-on-failure --color always
+
+# Update blarg to latest commit on main
+update-blarg:
+    curl --proto '=https' --tlsv1.3 \
+        --silent \
+        --show-error \
+        --fail \
+        --location "https://github.com/pcrockett/blarg/raw/refs/heads/main/blarg" \
+        > bin/blarg.tmp
+    chmod +x bin/blarg.tmp
+    mv bin/blarg.tmp bin/blarg
